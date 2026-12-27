@@ -3,6 +3,7 @@
 import os
 
 from clients import AnthropicClient, BaseLLMClient, OpenAIClient
+from mock_client import MockClient
 from schemas import ModelConfig
 
 
@@ -18,8 +19,10 @@ class AsyncLLMManager:
 
     def get_client(self) -> BaseLLMClient:
         provider = os.getenv("LLM_PROVIDER", "").strip().lower()
+        if provider == "mock":
+            return MockClient("mock", self.config)
         if provider not in self.PROVIDERS:
-            raise ValueError(f"LLM_PROVIDER tiene que ser 'openai' o 'anthropic', no '{provider}'.")
+            raise ValueError(f"LLM_PROVIDER tiene que ser 'mock', 'openai' o 'anthropic', no '{provider}'.")
 
         client_class, key_var, model_var, default_model = self.PROVIDERS[provider]
         api_key = os.getenv(key_var)

@@ -10,17 +10,20 @@ Necesitás Python 3.12+. Desde esta carpeta:
 python3.12 -m venv .venv
 source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env           # completá tu API key
+cp .env.example .env
 python main.py
 ```
 
 `main.py` pregunta "¿Qué es la entropía?" en modo normal y en streaming.
 
+Por defecto usa el proveedor `mock`, que devuelve una respuesta de ejemplo y no necesita API key.
+Para usar una API real, cambiá `LLM_PROVIDER` en `.env` y completá la key.
+
 ## Variables de entorno
 
 | Variable | Para qué |
 |---|---|
-| `LLM_PROVIDER` | `openai` o `anthropic` |
+| `LLM_PROVIDER` | `mock`, `openai` o `anthropic` |
 | `OPENAI_API_KEY` | Key de OpenAI, si usás ese proveedor |
 | `ANTHROPIC_API_KEY` | Key de Anthropic, si usás ese proveedor |
 | `OPENAI_MODEL` | Opcional. Por defecto `gpt-6-luna` |
@@ -30,6 +33,7 @@ python main.py
 
 - `schemas.py`: `ChatMessage`, `ModelConfig` y `LLMResponse` (Pydantic).
 - `clients.py`: `BaseLLMClient` (abstracta), `OpenAIClient` y `AnthropicClient`.
+- `mock_client.py`: `MockClient`, el proveedor simulado.
 - `manager.py`: `AsyncLLMManager`, que elige el cliente según `LLM_PROVIDER`.
 - `main.py`: script de validación.
 
