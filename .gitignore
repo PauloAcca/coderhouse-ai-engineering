@@ -1,0 +1,23 @@
+# Secretos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+
+# Material del curso (no se publica)
+*.pdf
+*.mp4
+*.mov
+*.mkv
+*.pptx
+
+# Entornos y temporales
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+node_modules/
+.DS_Store
